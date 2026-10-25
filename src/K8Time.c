@@ -15,7 +15,21 @@ static volatile uint32_t systick_millis;
 void SysTick_Handler(void) __attribute__((interrupt));
 void SysTick_Handler(void)
 {
-    SysTick->CMP += DELAY_MS_TIME; // next 1 ms boundary
+    /*
+     * Re-arm relative to the CURRENT counter, not relative to the previous
+     * compare value.
+     *
+     * The WS2812 driver and the flash-record write both disable interrupts
+     * for longer than one millisecond.  With `SysTick->CMP += DELAY_MS_TIME`
+     * the new compare can still be behind SysTick->CNT after such a section;
+     * no further compare match then occurs until the 32-bit counter wraps
+     * (~89 s at 48 MHz), so millis() freezes.  That made every recording
+     * timestamp 0 and stopped playback from advancing.
+     *
+     * Scheduling from CNT keeps millis() running; time spent with interrupts
+     * disabled is simply not counted.
+     */
+    SysTick->CMP = SysTick->CNT + DELAY_MS_TIME;
     SysTick->SR = 0;               // clear the trigger
     systick_millis++;
 }

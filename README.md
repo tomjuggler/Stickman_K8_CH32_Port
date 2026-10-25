@@ -619,6 +619,13 @@ Pressing **Off** stops recording, saves the sequence and immediately starts
 playback from that `t = 0` seed — the LEDs are not blanked first. Any new
 button press during playback stops it.
 
+> **SysTick note.** The 1 ms time base must re-arm relative to `SysTick->CNT`,
+> not by adding to the previous compare value. WS2812 frames and the flash
+> write disable interrupts for longer than 1 ms; with the old `CMP += 1 ms`
+> the compare could fall behind the counter, freezing `millis()` until the
+> 32-bit counter wrapped (~89 s). That made every recorded timestamp `0` and
+> playback appeared to do nothing. Fixed in `src/K8Time.c`.
+
 The CH32V003 has **no EEPROM**, so the sequence is stored in the **top 320
 bytes of the flash**:
 
@@ -738,6 +745,7 @@ Hardware bring-up, in order:
 | `sdi_printf_monitor` stalls after `Interface Setup` | minichlink's target-reboot handshake is finicky on some WCH-Link/SWIO setups — Ctrl-C and retry, power-cycle the probe, or just use the UART route (Option A). |
 | Flash error `error writing to flash` | WCH-Link(E) firmware too old — update it (WCH-LinkUtility / MounRiver). |
 | Link error about `0x08003EC0` / flash overflow | Code has grown past the recording region — see [Recording](#recording-and-playback-flash). |
+| Record then Off does nothing / all timestamps zero | `millis()` froze from the SysTick re-arm bug — fixed in `src/K8Time.c`. Re-record after flashing; old flash recordings with all-zero timestamps will still replay instantly. |
 
 ---
 
