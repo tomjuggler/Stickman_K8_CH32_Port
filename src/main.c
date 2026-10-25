@@ -187,6 +187,19 @@ static void eepromLoadRecording(void)
         recEvents[i].sig   = p[4];
         recEvents[i].flash = p[5];
     }
+
+    // Discard recordings made while millis() was frozen (old SysTick bug):
+    // more than one event but every timestamp zero cannot be a real recording.
+    if (recCount > 1) {
+        bool anyTime = false;
+        for (uint8_t i = 0; i < recCount; i++) {
+            if (recEvents[i].t != 0) { anyTime = true; break; }
+        }
+        if (!anyTime) {
+            DBG_PRINTLN("[REC] discarding zero-timestamp recording");
+            recCount = 0;
+        }
+    }
     DBG_PRINT("[REC] loaded %u events\n", (unsigned)recCount);
 }
 
