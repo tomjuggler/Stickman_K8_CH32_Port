@@ -51,52 +51,61 @@ this firmware receives.
 
 Generator for the K8 words: `word = 0x00FF0000 | (rev8(cmd) << 8) | rev8(cmd ^ 0xFF)`.
 
-## Chinese 24-key — 12 codes known, 12 swatches to capture
+## Chinese 24-key — captured button map
 
-These are the only Chinese codes present in `SmartPoi_ESP32_Single_Colour_Remote`
-(copied from `K8RGBIRREMOTE`). All share on-air second byte `0xF7` / received
-`addr 0xEF`.
+All frames use address byte `0xEF`. Confirmed from `code_capture.txt`.
 
-| Key | TX word | addr | cmd | ~cmd | Nearest K8 action |
+### Control block
+
+| Key | cmd | Requested behaviour |
+|---|---|---|
+| ON | 0x03 | start recording (same as K8 On) |
+| OFF | 0x02 | stop recording / playback (same as K8 Off) |
+| BRT+ | 0x00 | speed + while flashing, otherwise brightness + |
+| BRT− | 0x01 | speed − while flashing, otherwise brightness − |
+| R | 0x04 | red |
+| G | 0x05 | green |
+| B | 0x06 | blue |
+| W | 0x07 | white |
+| FLASH | 0x0B | toggle flashing of current colour (K8 `extra1`) |
+| STROBE | 0x0F | not specified in the capture notes (K8 `rgbstrobe` for now) |
+| FADE | 0x13 | hue fade |
+| SMOOTH | 0x17 | **LEDs off** (not demo) |
+
+### Captured colour swatches — 11 of 12
+
+| # | Requested mapping | cmd | TX word | Complement | Status |
 |---|---|---|---|---|---|
-| ON | 0x00F7C03F | 0xEF | 0x03 | 0xFC | power on / resume (new semantics) |
-| OFF | 0x00F740BF | 0xEF | 0x02 | 0xFD | off |
-| BRT+ | 0x00F700FF | 0xEF | 0x00 | 0xFF | brightness + (or speed +) |
-| BRT− | 0x00F7807F | 0xEF | 0x01 | 0xFE | brightness − (or speed −) |
-| R | 0x00F720DF | 0xEF | 0x04 | 0xFB | `SIG_RED` |
-| G | 0x00F7A05F | 0xEF | 0x05 | 0xFA | `SIG_GREEN` |
-| B | 0x00F7609F | 0xEF | 0x06 | 0xF9 | `SIG_BLUE` |
-| W | 0x00F7E01F | 0xEF | 0x07 | 0xF8 | `SIG_WHITE` |
-| FLASH | 0x00F7D02F | 0xEF | 0x0B | 0xF4 | `SIG_EXTRA1` (toggle flash) |
-| STROBE | 0x00F7F00F | 0xEF | 0x0F | 0xF0 | `SIG_RGBSTROBE` |
-| FADE | 0x00F7C837 | 0xEF | 0x13 | 0xEC | `SIG_FADE` |
-| SMOOTH | 0x00F7E817 | 0xEF | 0x17 | 0xE8 | `SIG_DEMO` |
+| SW1 | rgbstrobe | 0x08 | 0x00F710EF | OK | confirmed |
+| SW2 | rainbow | 0x09 | 0x00F7906F | — | cmd confirmed; tx corrected from two BAD reads |
+| SW3 | halfstrobe | 0x0A | 0x00F750AF | OK | confirmed on recapture |
+| SW4 | bgstrobe | 0x0C | 0x00F730CF | OK | confirmed |
+| SW5 | grstrobe | 0x0D | 0x00F7B04F | OK | confirmed |
+| SW6 | demo | 0x0E | 0x00F7708F | OK | confirmed |
+| SW7 | cyan–magenta strobe | 0x10 | 0x00F708F7 | OK | confirmed on recapture |
+| SW8 | magenta–yellow strobe | 0x11 | 0x00F78877 | OK | confirmed |
+| SW9 | yellow–cyan strobe | 0x12 | 0x00F748B7 | OK | confirmed |
+| SW10 | yellow | 0x14 | 0x00F728D7 | OK | confirmed |
+| SW11 | cyan | 0x15 | 0x00F7A857 | OK | confirmed |
+| SW12 | magenta | 0x16 | 0x00F76897 | OK | confirmed |
 
-Note: `cmd 0x00` (BRT+) is currently swallowed by the `SIG_NONE` guard in
-`k8RemotePoll()` — remove that guard when adding Chinese support.
+Dispatch is on the **command byte**, so occasional `~cmd` bit errors in a
+read do not affect operation. The TX words above are the clean values.
 
-## Capture worksheet — 12 colour-swatch keys
+The three `BAD` entries only have a bit error in the `~cmd` byte; the command
+byte itself is stable and is all the receiver dispatches on. Recapture them to
+confirm the `tx` word before using it for transmission.
 
-Fill these from the actual remote. Keep the full 32-bit word; derive `addr` and
-`cmd` as above and check `~cmd`.
+### Brightness / speed behaviour (from the notes)
 
-| # | Label on remote | TX word | addr | cmd | ~cmd OK? | Assign to K8 function |
-|---|---|---|---|---|---|---|
-| SW1 |  |  |  |  |  | yellow |
-| SW2 |  |  |  |  |  | cyan |
-| SW3 |  |  |  |  |  | magenta |
-| SW4 |  |  |  |  |  | strobeplus |
-| SW5 |  |  |  |  |  | rainbow |
-| SW6 |  |  |  |  |  | halfstrobe |
-| SW7 |  |  |  |  |  | grstrobe |
-| SW8 |  |  |  |  |  | bgstrobe |
-| SW9 |  |  |  |  |  | extra2 (C/M strobe) |
-| SW10 |  |  |  |  |  | extra3 (M/Y strobe) |
-| SW11 |  |  |  |  |  | extra4 (Y/C strobe) |
-| SW12 |  |  |  |  |  | spare |
-
-Swap the assignments after capture so the physical swatch labels match where
-possible (yellow/cyan/magenta swatches exist on most of these remotes).
+- 8 brightness levels, default level **4** (half).
+- Minimum brightness is **20**.
+- `BRT+` / `BRT−` and the K8 `next` / `previous` buttons:
+  - while flashing (`flashy` or `flashThreeWay`) adjust the flash `interval`;
+  - otherwise step brightness up/down one level.
+- Suggested linear table (level 1..8):
+  `{20, 54, 87, 121, 154, 188, 221, 255}` — default level 4 = 121.
+  Three presses from half to minimum, four to maximum.
 
 ## C dispatch tables
 
@@ -122,28 +131,43 @@ static const IrKeyMap k8KeyMap[] = {
     {0xFF, 0x12, SIG_EXTRA4},    {0xFF, 0x13, SIG_EXTRA5},
 };
 
-// Chinese remote: canonicalise where the action matches; use SIG_CN_* for the
-// keys whose semantics differ (ON/OFF/BRT) and for the captured swatches.
+// Chinese remote: every key maps onto an existing K8Signal.  ON/OFF keep the
+// K8 record semantics, and BRT+/BRT- use the dual speed/brightness path.
 static const IrKeyMap cnKeyMap[] = {
-    {0xEF, 0x03, SIG_CN_ON},
-    {0xEF, 0x02, SIG_CN_OFF},
-    {0xEF, 0x00, SIG_CN_BRT_UP},
-    {0xEF, 0x01, SIG_CN_BRT_DOWN},
-    {0xEF, 0x04, SIG_RED},
-    {0xEF, 0x05, SIG_GREEN},
-    {0xEF, 0x06, SIG_BLUE},
-    {0xEF, 0x07, SIG_WHITE},
-    {0xEF, 0x0B, SIG_EXTRA1},
-    {0xEF, 0x0F, SIG_RGBSTROBE},
-    {0xEF, 0x13, SIG_FADE},
-    {0xEF, 0x17, SIG_DEMO},
-    // 12 swatch entries go here after capture
-    // {0xEF, 0x??, SIG_YELLOW}, ...
+    // Control block (dual speed/brightness is handled in applySignal)
+    {0xEF,0x03,SIG_ON},           // ON
+    {0xEF,0x02,SIG_OFF},          // OFF
+    {0xEF,0x00,SIG_NEXT},         // BRT+
+    {0xEF,0x01,SIG_PREVIOUS},     // BRT-
+    {0xEF,0x04,SIG_RED},
+    {0xEF,0x05,SIG_GREEN},
+    {0xEF,0x06,SIG_BLUE},
+    {0xEF,0x07,SIG_WHITE},
+    {0xEF,0x0B,SIG_EXTRA1},       // FLASH
+    {0xEF,0x0F,SIG_RGBSTROBE},    // STROBE (unspecified in notes)
+    {0xEF,0x13,SIG_FADE},
+    {0xEF,0x17,SIG_EXTRA5},       // SMOOTH = LEDs off
+
+    // Captured colour swatches (11 of 12)
+    {0xEF,0x08,SIG_RGBSTROBE},    // SW1
+    {0xEF,0x09,SIG_RAINBOW},      // SW2
+    {0xEF,0x0A,SIG_HALFSTROBE},   // SW3
+    {0xEF,0x0C,SIG_BGSTROBE},     // SW4
+    {0xEF,0x0D,SIG_GRSTROBE},     // SW5
+    {0xEF,0x0E,SIG_DEMO},         // SW6
+    {0xEF,0x10,SIG_EXTRA2},       // SW7 cyan-magenta
+    {0xEF,0x11,SIG_EXTRA3},       // SW8 magenta-yellow
+    {0xEF,0x12,SIG_EXTRA4},       // SW9 yellow-cyan
+    {0xEF,0x14,SIG_YELLOW},       // SW10
+    {0xEF,0x15,SIG_CYAN},         // SW11
+    {0xEF,0x16,SIG_MAGENTA},      // SW12
 };
 ```
 
-Adding a `SIG_CN_*` block (e.g. `0x80 | cmd`) keeps everything inside `uint8_t`,
-so the existing 8-bit recording storage still works.
+Every Chinese key maps onto an existing `K8Signal`, so no extra enum values are
+needed and the 8-bit recording storage is unchanged.  The dual speed/brightness
+behaviour of BRT+/BRT- is implemented in `applySignal()` (same path as K8
+Next/Previous).
 
 ## Capture procedure
 

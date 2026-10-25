@@ -20,31 +20,39 @@ branch `master`).
 3. [Hardware and wiring](#hardware-and-wiring)
 4. [Toolchain setup](#toolchain-setup)
 5. [Build, flash and monitor](#build-flash-and-monitor)
-6. [Configuration](#configuration)
-7. [K8 remote signal → pattern map](#k8-remote-signal--pattern-map)
-8. [How the two custom drivers work](#how-the-two-custom-drivers-work)
-9. [Recording and playback (flash)](#recording-and-playback-flash)
-10. [Memory budget](#memory-budget)
-11. [Source layout](#source-layout)
-12. [Testing checklist](#testing-checklist)
-13. [Troubleshooting](#troubleshooting)
-14. [Tuning knobs](#tuning-knobs)
-15. [Differences from the ESP8266 version](#differences-from-the-esp8266-version)
-16. [References](#references)
+6. [Getting serial output](#getting-serial-output)
+7. [Configuration](#configuration)
+8. [K8 remote signal → pattern map](#k8-remote-signal--pattern-map)
+9. [How the two custom drivers work](#how-the-two-custom-drivers-work)
+10. [Debugging the IR receiver (no serial needed)](#debugging-the-ir-receiver-no-serial-needed)
+11. [Recording and playback (flash)](#recording-and-playback-flash)
+12. [Memory budget](#memory-budget)
+13. [Source layout](#source-layout)
+14. [Testing checklist](#testing-checklist)
+15. [Troubleshooting](#troubleshooting)
+16. [Hardware field notes](#hardware-field-notes)
+17. [Tuning knobs](#tuning-knobs)
+18. [Differences from the ESP8266 version](#differences-from-the-esp8266-version)
+19. [References](#references)
 
 ---
 
 ## Status
 
-* **Code complete, compiles cleanly** (`pio run -e ch32v003f4p6`, no warnings).
-* Memory: **flash ≈ 5.9 kB / 16 kB (36 %)**, **RAM ≈ 860 B / 2 kB (42 %)**.
-* **Flashed and running.** Programmed over a WCH-LinkE (OpenOCD reported
-  `WCH-LinkE mode:RV version 2.10`, `** Verified OK **`), and the core was
-  observed executing the `main()` loop (`pc` sampling landed inside `main`, not
-  in a fault handler).
-* **Not yet bench-tested on hardware.** LED/IR behaviour still needs a visual
-  check — see [Testing checklist](#testing-checklist). (The serial monitor only
-  works if `PD5` is wired to a USB-UART / the WCH-Link's UART RX.)
+* **Working on hardware.** Programmed over a WCH-LinkE
+  (`WCH-LinkE mode:RV version 2.10`, `** Verified OK **`); the WS2812 strip shows
+  the start-up blue and the K8 remote changes colour / pattern.
+* **IR receive verified end to end** — including the exact byte order — by
+  reading the decoder's raw timing ring buffer over the debug probe (no serial
+  needed), see
+  [Debugging the IR receiver](#debugging-the-ir-receiver-no-serial-needed).
+* A slow brightness pulse on solid colours was traced to a **sagging 5 V rail**
+  and **cured by a bulk capacitor across the strip** — not a firmware issue, see
+  [Hardware field notes](#hardware-field-notes).
+* Memory: **flash ≈ 6.1 kB / 16 kB (37 %)**, **RAM ≈ 1.0 kB / 2 kB (50 %)**.
+  About 150 B of the RAM is the IR diagnostics ring buffer, which is compiled in
+  only to make field debugging possible over the probe (see
+  [Memory budget](#memory-budget)).
 
 ---
 
@@ -119,9 +127,54 @@ Constraints / gotchas:
   level reliably; if yours does not, add a level shifter or run the strip at
   3.3 V.
 
-> **Power.** 20 × WS2812 at full white draws ≈ 1.2 A. `LED_BRIGHTNESS` defaults
-> to 128 (50 %) to stay within what a small 5 V supply can deliver. Raise it
-> only with a supply that can take the current.
+> **Power.** 20 × WS2812 at full white draws ≈ 1.2 A. Runtime brightness starts
+> at level 4 of 8 (121, ~50 %) to stay within what a small 5 V supply can
+> deliver. Raise it only with a supply that can take the current.
+
+### Other CH32V003 packages (SOP-8 / CH32V003J4M6)
+
+**Memory is identical** across the whole CH32V003 family - every variant has
+**16 kB flash / 2 kB SRAM** (the PlatformIO board file for the J4M6 declares the
+same limits as the F4P6).  At the current sizes (**6076 B flash / 37 %,
+1024 B RAM / 50 %**) there is plenty of room on either part, so *nothing* needs
+trimming to move to the 8-pin package.
+
+Only the **pins** change.  The SOP-8 (CH32V003J4M6) brings out six pads
+carrying nine GPIO, and **PC0 does not exist on it**:
+
+| Pad | Pins | Notes |
+|-----|------|-------|
+| 1 | `PD6` \| `PA1` | PD6 = USART1 RX; PA1 = OSCI / T1CH2 - use only one |
+| 2 | `VSS` | GND |
+| 3 | `PA2` | GPIO / ADC / T1CH2N |
+| 4 | `VDD` | 3.3 V or 5 V |
+| 5 | `PC1` | GPIO / I2C SDA - **IR receive (EXTI line 1)** |
+| 6 | `PC2` | GPIO / I2C SCL - **WS2812 data out** |
+| 7 | `PC4` | GPIO / ADC / T1CH4 |
+| 8 | `PD4` \| `PD5` \| `PD1` | PD5 = USART1 TX; **PD1 = SWIO (programming)** - all three share one pad |
+
+`include/K8Config.h` picks the pins automatically from the `-DCH32V003J4` flag
+that the SOP-8 board definition supplies: the IR input stays on **PC1** and the
+WS2812 data pin moves from **PC0** to **PC2**.  So you only change the
+environment:
+
+```bash
+pio run -e ch32v003j4m6 -t upload            # SOP-8 build
+pio run -e ch32v003j4m6 -t sdi_printf_monitor
+```
+
+SOP-8 gotchas:
+
+* **There is no SPI** in this package (WCH routes out USART, I2C, ADC and PWM
+  only).  Irrelevant here - the WS2812 output is bit-banged, not SPI/DMA.
+* `env:ch32v003j4m6` uses **SDI printf**, not the UART: on the SOP-8 the UART TX
+  (`PD5`) shares its pad with `PD1`/SWIO - the programming line - so driving it
+  would fight the WCH-Link.
+* Pads 1 and 8 carry several GPIO each, and pad 8 is the SWIO pad, so leave
+  `PD1`/`PD4`/`PD5` (pad 8) and `PA1` (pad 1) alone if you want to keep
+  re-flashing easily.
+* No crystal is needed (the port runs from the internal HSI + PLL), so `PA1` /
+  `PA2` are usable as ordinary GPIO too.
 
 ---
 
@@ -201,21 +254,121 @@ The compiled artefacts live in `.pio/build/ch32v003f4p6/`:
 bootloader, so the probe (or `wchisp` over USB-ISP on the right part) is
 required.
 
-> **Serial monitor.** The diagnostics UART is on `PD5`, which is *not* wired to
-the WCH-Link's USB serial by default. `pio device monitor` only shows output if
-you connect the target's `PD5` to a USB-UART RX (or the WCH-Link's UART RX pin).
-If you see nothing, that is the reason — the firmware is still running.
+> **Serial monitor.** Diagnostics are off by default on the SWIO wire (SDI
+> printf) rather than on `PD5`.  See
+> [Getting serial output](#getting-serial-output) for both routes and the exact
+> wiring.
+
+---
+
+## Getting serial output
+
+The firmware prints a short boot banner and one line per accepted IR command.
+There is no USB on the CH32V003, so the diagnostics come out of one of two
+places.  Both are supported by the same source — only the `printf` transport
+differs — so pick whichever suits your wiring.
+
+### Option A — the WCH-Link's own UART bridge (recommended, most robust)
+
+The WCH-Link(E) contains a USB↔UART bridge: alongside its vendor-specific debug
+interface it enumerates as a **CDC-ACM serial port** (`/dev/ttyACM0` on Linux).
+That bridge is entirely separate from the SWIO programming link, so it is not
+affected by debug-probe hiccups.
+
+Wiring (three wires):
+
+| Target | Connect to | Note |
+|--------|-----------|------|
+| `PD5` (USART1 **TX**) | bridge **RX** | this is the data direction that matters |
+| `PD6` (USART1 RX, optional) | bridge **TX** | only if you ever send data *to* the target |
+| `GND` | `GND` | always common |
+
+Then build the UART variant and monitor it:
+
+```bash
+pio run -e ch32v003f4p6 -t upload        # default build = UART printf
+pio device monitor                       # 115200 8N1 on /dev/ttyACM0
+```
+
+On the CH32V003 the hardware UART is USART1 = **`PD5` (TX) / `PD6` (RX)**, so a
+board pin labelled `TX`/`RX` is almost certainly this pair.  If PlatformIO picks
+the wrong port, add `monitor_port = /dev/ttyACM0` to the environment.
+
+This is the **default** build (`env:ch32v003f4p6`), i.e. `include/funconfig.h`
+has `FUNCONF_USE_UARTPRINTF 1` / `FUNCONF_USE_DEBUGPRINTF 0`.
+
+### Option B — SDI "debug printf" over the SWIO wire (no extra wiring)
+
+The `env:ch32v003f4p6_sdi` build sends `printf` over the single-wire SDI debug
+interface — the *same* wire the programmer already uses.  Nothing extra needs
+connecting:
+
+```bash
+pio run -e ch32v003f4p6_sdi -t upload
+pio run -e ch32v003f4p6_sdi -t sdi_printf_monitor
+```
+
+It differs from the default build only by:
+
+```ini
+-D FUNCONF_USE_DEBUGPRINTF=1
+-D FUNCONF_USE_UARTPRINTF=0
+```
+
+That runs ch32v003fun's `minichlink -T`, which reboots the target, so you see:
+
+```
+StickMan K8 Compatible (CH32V003) - starting
+[IR] receiver started on PC1 (EXTI1), TIM2 @1MHz
+[REC] loaded 0 events
+Ready
+```
+
+Caveats:
+
+* Minichlink's terminal **holds the probe** and reboots the target on attach, so
+  you cannot flash at the same time.  Ctrl-C to exit.
+* Its reboot handshake is less forgiving than OpenOCD's; with long or makeshift
+  SWIO wiring it can stall right after `Interface Setup`.  If that happens,
+  Ctrl-C and retry, or unplug/replug the probe, and check the SWIO/GND wiring
+  (OpenOCD itself runs the SWIO clock at a tolerant 6 MHz and is reliable).
+* Output only appears when the target prints something (at boot, or on an IR
+  command), so a silent terminal is normal once it says `Ready`.
+
+### Which WCH-Link wire is which?
+
+For the CH32V003 the debug interface is **single-wire SDI**, so only three pins
+are needed:
+
+| WCH-Link pin | Needed? | Connects to |
+|--------------|---------|-------------|
+| `SWDIO` (SDIO/DIO) | **yes** | target `PD1` (SWIO) |
+| `GND` | **yes** | target `GND` |
+| `3V3` | only if the board is not self-powered | target 3V3 |
+| `SWCLK` / `TCK` | **no** | *leave unconnected* — SWCLK is the two-wire SWD (ARM) clock and is unused in RISC-V SDI mode |
+| `TX` / `RX` | only for Option A | target `PD6` / `PD5` |
+
+So an unconnected `SWC/TCK` wire is expected and correct — it is not a fault and
+not why anything fails.
 
 ---
 
 ## Configuration
 
 Everything is compile-time; adjust in `platformio.ini` (`build_flags`) or in
-`include/K8Config.h`. The defaults:
+`include/K8Config.h`.  Two ready-made environments are provided:
+
+| Environment | `printf` transport | Watch it with |
+|-------------|--------------------|----------------|
+| `env:ch32v003f4p6` (default) | hardware UART, `PD5` @115200 | `pio device monitor` |
+| `env:ch32v003f4p6_sdi` | SDI debug printf (SWIO wire) | `pio run -e ch32v003f4p6_sdi -t sdi_printf_monitor` |
+| `env:ch32v003j4m6` | SDI debug printf (SWIO wire) | SOP-8 `CH32V003J4M6`; `LED_DATA_PIN` auto-moves to `PC2` |
+
+The defaults:
 
 ```ini
 -D NUM_LEDS=20          ; LEDs on the strip (frame buffer = 3 x NUM_LEDS bytes)
--D LED_BRIGHTNESS=128   ; master brightness 0..255 (software scaled)
+-D K8_BRIGHTNESS_DEFAULT=121 ; initial brightness (runtime steps 8 levels)
 -D ENABLE_RECORDING=1   ; On/Off record+playback (uses the top of the flash)
 -D SERIAL_DEBUG=1       ; verbose diagnostics @115200 on PD5
 ```
@@ -223,7 +376,8 @@ Everything is compile-time; adjust in `platformio.ini` (`build_flags`) or in
 | Macro (in `include/K8Config.h`) | Default | Meaning |
 |---------------------------------|---------|---------|
 | `NUM_LEDS` | 20 | number of WS2812 pixels |
-| `LED_BRIGHTNESS` | 128 | master brightness 0…255 |
+| `K8_BRIGHTNESS_DEFAULT` | 121 | initial master brightness; runtime steps 8 levels (a per-frame integer scale, not PWM) |
+| `K8_LED_REFRESH_MS` | 100 | re-send the frame this often even if unchanged; `0` = only on change (original behaviour) |
 | `ENABLE_RECORDING` | 1 | enable On/Off record & playback |
 | `SERIAL_DEBUG` | 1 | enable `printf` diagnostics |
 | `IR_RECEIVE_PIN` | `PC1` | IR demodulator data pin (must be `Px0…Px7`) |
@@ -260,10 +414,10 @@ values in `ReceiveIRLRemoteForAttiny.ino` (branch `master`).
 | GRStrobe | `0x18` | green - red strobe |
 | BGStrobe | `0x19` | blue - green strobe |
 | Demo | `0x1A` | slow colour cycle |
-| Next | `0x04` | strobe speed ++ (interval −20 ms, min 5 ms) |
-| Previous | `0x05` | strobe speed −− (interval +20 ms, max 500 ms) |
+| Next | `0x04` | speed ++ while animating, otherwise brightness ++ |
+| Previous | `0x05` | speed −− while animating, otherwise brightness −− |
 | On | `0x06` | start recording a sequence |
-| Off | `0x07` | stop recording / start playback, then LEDs off |
+| Off | `0x07` | stop recording, then start playback immediately |
 | Extra1 | `0x1B` | toggle 'flashy' strobe of the current solid colour |
 | Extra2 | `0x11` | cyan - magenta strobe |
 | Extra3 | `0x10` | magenta - yellow strobe |
@@ -272,6 +426,42 @@ values in `ReceiveIRLRemoteForAttiny.ino` (branch `master`).
 
 Startup colour is **blue**, matching `Blue()` in the Attiny `setup()`.
 The default strobe interval is 125 ms, start-up modes are blue/solid.
+
+### Chinese 24-key remote
+
+Both remotes work at the same time.  The K8 remote uses NEC address byte
+`0xFF`; the Chinese 24-key controller uses `0xEF`.  The decoder dispatches on
+`(address, command)`, so the overlapping command bytes cannot collide.
+
+| Key | Command | Action |
+|-----|---------|--------|
+| ON | `0x03` | start recording |
+| OFF | `0x02` | stop recording / start playback |
+| BRT+ | `0x00` | speed ++ while animating, otherwise brightness ++ |
+| BRT− | `0x01` | speed −− while animating, otherwise brightness −− |
+| R / G / B / W | `0x04` / `0x05` / `0x06` / `0x07` | solid colours |
+| FLASH | `0x0B` | toggle flashing of the current solid colour |
+| STROBE | `0x0F` | RGB strobe (not specified in the capture notes) |
+| FADE | `0x13` | hue fade |
+| SMOOTH | `0x17` | LEDs off |
+
+| # | Swatch | Command | Action |
+|---|--------|---------|--------|
+| 1 |  | `0x08` | RGB strobe |
+| 2 |  | `0x09` | rainbow |
+| 3 |  | `0x0A` | half strobe (blue/red) |
+| 4 |  | `0x0C` | BG strobe |
+| 5 |  | `0x0D` | GR strobe |
+| 6 |  | `0x0E` | demo |
+| 7 |  | `0x10` | cyan − magenta strobe |
+| 8 |  | `0x11` | magenta − yellow strobe |
+| 9 |  | `0x12` | yellow − cyan strobe |
+| 10 |  | `0x14` | solid yellow |
+| 11 |  | `0x15` | solid cyan |
+| 12 |  | `0x16` | solid magenta |
+
+Brightness has 8 runtime levels (`20, 54, 87, 121, 154, 188, 221, 255`),
+starting at level 4 (121).
 
 ---
 
@@ -292,21 +482,83 @@ The default strobe interval is 125 ms, start-up modes are blue/solid.
   |-----------------|---------|
   | ≥ 12.5 ms | leader (~13.5 ms) → start a new frame |
   | 10.0 – 12.5 ms | repeat frame (~11.25 ms) → ignored |
-  | 0.8 – 1.4 ms | data **0** (~1.12 ms) |
-  | 1.7 – 2.7 ms | data **1** (~2.25 ms) |
-  | anything else | framing error → drop the frame |
+  | 0.6 – 1.5 ms | data **0** (~1.12 ms) |
+  | 1.5 – 2.9 ms | data **1** (~2.25 ms) |
+  | < 0.6 ms | spurious edge / demodulator ringing → ignored, bit alignment kept |
+  | anything else | a mark was lost → drop the frame |
 
-* Bits arrive **LSB first** (`address, ~address, command, ~command`). After 32
-  bits the **command byte** is extracted (`(data >> 8) & 0xFF`) and published
-  through `k8RemotePoll()`.
+  Ignoring short spurious periods (rather than aborting) is what makes the
+  decoder survive the ringing and noise of a breadboarded IR module.
+
+* Bits arrive **LSB first**, and the NEC byte order is
+  **`address, ~address, command, ~command`**.  Accumulating received bit *k*
+  into bit *k* of `irData` therefore puts the fields at:
+
+  | `irData` bits | field | extraction |
+  |---------------|-------|------------|
+  | 0 – 7 | address | `irData & 0xFF` |
+  | 8 – 15 | ~address | `(irData >> 8) & 0xFF` |
+  | **16 – 23** | **command** (the K8 signal) | `(irData >> 16) & 0xFF` |
+  | 24 – 31 | ~command | `(irData >> 24) & 0xFF` |
+
+  > **This is the one non-obvious trap in the whole port.**  Reading the
+  > command as `(irData >> 8)` silently returns **`~address`**, which for the
+  > K8 remote is a constant **`0xFF`** — a value that matches no table entry,
+  > so the decoder "works" (frames complete) but *nothing ever happens*.
+  > `k8IrLastCmd` showing `0xFF` is the signature of this mistake.
+
 * Command `0x00` (the remote's "in between" code) is ignored, exactly as in
   the Attiny firmware.
+* The `~command` byte is checked as a sanity check and counted in
+  `k8IrBadCompl` (frames are still accepted — the Attiny firmware also only
+  ever looked at the command byte).
 * The ISR is small: read the timer, classify the period, clear the EXTI flag.
+* Raw measurements are kept in RAM so a probe can read them — see
+  [Debugging the IR receiver](#debugging-the-ir-receiver-no-serial-needed).
+
+### Debugging the IR receiver (no serial needed)
+
+Because the diagnostic UART/SDI may not be wired up, `src/K8Remote.c` keeps its
+raw measurements in RAM, readable with the debug probe (`OpenOCD mdw`) with no
+firmware changes and no extra hardware:
+
+| Symbol | Meaning |
+|--------|---------|
+| `k8Tim2CalCounts`, `k8Tim2CalMs`, `k8Tim2PerMs` | TIM2 tick-rate self-test run at boot — **must read ~1000 ticks/ms**; anything in the tens of thousands means the prescaler didn't take effect and every window above is wrong |
+| `k8IrEdges` | falling edges seen (should increment on every remote key press) |
+| `k8IrFrames` | complete 32-bit frames decoded |
+| `k8FramesSent` | WS2812 frames pushed to the strip (proves whether the code is re-driving it) |
+| `k8IrLastCmd` | command byte of the last frame (should be a K8 key, e.g. `0x08` = red; **`0xFF` = wrong byte extracted**) |
+| `k8IrBadCompl` | frames whose `~command` did not match |
+| `k8IrLastDt`, `k8IrDtLog[64]`, `k8IrDtIdx` | last / ring buffer of raw periods in µs |
+
+```bash
+# symbol addresses, then read them over the probe
+riscv-wch-elf-nm .pio/build/ch32v003f4p6/firmware.elf | grep -E 'k8Ir|k8Tim2'
+openocd -s ~/.platformio/packages/tool-openocd-riscv-wch/bin \
+  -c "gdb_port disabled; tcl_port disabled; telnet_port disabled" \
+  -f wch-riscv.cfg -c "init" -c "halt" -c "mdw 0x2000032c 32" -c "shutdown"
+```
+
+A healthy `k8IrDtLog` for a single RED press looks like:
+
+```
+13505,                                   # leader  (13.5 ms)
+1081,1132,1134,1104,1134,1131,1108,1134, # 8 x '0' -> address  = 0x00
+2260,2265,2239,2238,2264,2239,2238,2264, # 8 x '1' -> ~address = 0xFF
+1081,1133,1134,2262,1107,1107,1132,1132, # command   = 0x08 (LSB first)
+2263,2237,2264,1081,2289,2238,2238,2264, # ~command  = 0xF7
+...
+11243                                    # repeat frame (11.25 ms)
+```
+
+That is exactly how the byte-order bug above was found: the timings were
+textbook-correct, but `k8IrLastCmd` was pinned at `0xFF` (= `~address`).
 
 ### WS2812 output — `src/K8Colours.c` + `include/ws2812b_simple.h`
 
 * `k8ShowColour()` keeps a 60-byte (`3 × NUM_LEDS`) **GRB** frame buffer, fills
-  it with the requested colour scaled by `LED_BRIGHTNESS`, and hands it to the
+  it with the requested colour scaled by the runtime brightness (`k8Brightness`), and hands it to the
   bit-bang driver.
 * The driver produces the WS2812 waveform by cycle-counting `SysTick`; that is
   why `FUNCONF_SYSTICK_USE_HCLK = 1` in `include/funconfig.h` (the driver
@@ -315,18 +567,57 @@ The default strobe interval is 125 ms, start-up modes are blue/solid.
   IR interrupt can never stretch a WS2812 bit. The driver's own per-bit IRQ
   poking is disabled with `WS2812BSIMPLE_NO_IRQ_TWEAKING`, and the port defines
   its own single `__disable_irq()`/`__enable_irq()` window instead.
-* As with the original FastLED code, the strip is only re-latched **when the
-  colour actually changes**, which further shrinks the interrupt-off window.
+* Like the original FastLED code, the strip is only re-latched **when the colour
+  actually changes** — unless `K8_LED_REFRESH_MS` is non-zero (default 100 ms),
+  in which case an unchanged frame is re-sent periodically so that a glitch
+  which corrupted the strip self-corrects instead of persisting.  Set
+  `-D K8_LED_REFRESH_MS=0` for the original behaviour.
+
+#### Why the strip cannot "pulse" from this firmware
+
+There is no software PWM and no brightness ramping anywhere in the port:
+
+* brightness is a per-frame integer scale (`k8Brightness` → `K8_SCALE`), baked
+  into the bytes of the single frame that gets transmitted;
+* for a solid colour `k8ShowColour()` caches the colour, so the strip is
+  programmed **once** (`k8FramesSent` counts the frames actually pushed out);
+* nothing periodic touches the LEDs: a WS2812 holds its latched value until it
+  is sent a new frame.
+
+So a *periodically changing* brightness means either the strip is being sent
+different data, or it is **mis-latching** what it is sent.  The diagnostic
+counters make that easy to rule out — with a solid colour, `inSignal`,
+`solidColour`, `lastC1` and the `frame[]` buffer all stay constant, `flashy` and
+`flashThreeWay` are `0`, and `k8FramesSent` only rises at the refresh rate.
+
+If the pulsing tracks how much current the colour draws (**cyan/magenta = 2
+channels are worst, then red/green/blue = 1 channel**), the cause is almost
+certainly the **5 V supply sagging**, not the firmware:
+
+* add a **470–1000 µF low-ESR capacitor** across the strip's 5 V/GND near the
+  first LED;
+* use a supply that can actually deliver the current — 20 × WS2812 at 50 %
+  white is ~600 mA, and a USB port's current limit is often the whole problem;
+* inject 5 V at **both ends** of longer strips;
+* lower the starting brightness (e.g. `-D K8_BRIGHTNESS_DEFAULT=32`) and see if the pulsing
+  stops — that is the decisive test;
+* watch the **data level** too: the MCU drives 3.3 V into a strip running at
+  5 V (VIH ≈ 3.5 V, i.e. out of spec), so a level shifter (74AHCT125) or running
+  the strip at ~4.5 V makes it reliable.  `K8_LED_REFRESH_MS` (default 100 ms)
+  re-sends the frame so any single mis-latch self-corrects within 100 ms.
 
 ---
 
 ## Recording and playback (flash)
 
-Pressing **On** starts recording; each subsequent colour/effect button is
-stored with its timestamp, signal and strobe state (up to 50 events). Pressing
-**Off** stops recording, saves it and immediately plays the sequence back in
-real time (the LEDs go dark first, as on the Attiny). Any new button press
-during playback stops it.
+Pressing **On** starts recording. The pattern currently on screen is stored as
+the first event at `t = 0`, so playback starts with exactly what you were
+looking at. Each subsequent colour/effect button is stored with its timestamp,
+signal and flashing state (up to 50 events).
+
+Pressing **Off** stops recording, saves the sequence and immediately starts
+playback from that `t = 0` seed — the LEDs are not blanked first. Any new
+button press during playback stops it.
 
 The CH32V003 has **no EEPROM**, so the sequence is stored in the **top 320
 bytes of the flash**:
@@ -358,13 +649,15 @@ bytes of the flash**:
 
 | Region | Used | Total |
 |--------|------|-------|
-| Flash | 5900 B (36 %) | 16384 B |
-| RAM | 860 B (42 %) | 2048 B |
+| Flash | 6076 B (37 %) | 16384 B |
+| RAM | 1024 B (50 %) | 2048 B |
 
 The RAM figure includes the frame buffer (60 B), the recording events array
-(50 × 8 B = 400 B) and the flash staging blob (301 B). If you snapshot every
-build, `pio run -t size` or the PlatformIO Home *Project Inspect* view gives a
-breakdown.
+(50 × 8 B = 400 B), the flash staging blob (301 B) and the IR diagnostics
+(~150 B: the 64-entry period ring buffer plus the counters). Drop the ring
+buffer if you need the space back once the IR path is known good. If you
+snapshot every build, `pio run -t size` or the PlatformIO Home *Project
+Inspect* view gives a breakdown.
 
 ---
 
@@ -409,16 +702,20 @@ Hardware bring-up, in order:
 2. **IR receive.** Point the K8 remote at the receiver and press a colour key.
    Each accepted frame prints `[IR] cmd=0x0A (blue)` etc. If nothing prints,
    see [Troubleshooting](#troubleshooting).
+   With the Chinese 24-key remote the line is `[IR] CN cmd=0x04 -> red`; its
+   swatch 1 prints `[IR] CN cmd=0x08 -> rgbstrobe`.
 3. **Colours.** Red / green / blue / yellow / magenta / cyan / white should be
    solid and correct (if red and green look swapped, your strip is RGBW-order —
    see [Tuning knobs](#tuning-knobs)).
 4. **Effects.** Fade, RGBStrobe, Rainbow, Halfstrobe, GRStrobe, BGStrobe, Demo,
    Strobeplus (pair cycles on every press), Extra1 (flashy toggle), Extra2/3/4.
-5. **Speed.** Next/Previous change the strobe interval — `[SPEED] interval=…`
-   lines should step by 20 ms between 5 and 500 ms.
-6. **Recording.** Press On, press a few colours with pauses, press Off. The
-   sequence should replay with the same timing, then go dark. Power-cycle and
-   press Off again to confirm it was persisted in flash.
+5. **Speed / brightness.** With an animation active, Next/Previous change the
+   interval — `[SPEED] interval=…` steps by 20 ms between 5 and 500 ms. On a
+   solid colour they step brightness instead — `[BRI] level=… value=…`.
+6. **Recording.** Press On (serial shows `[REC] start, seed=…`), press a few
+   colours with pauses, press Off. Playback starts immediately with the seed
+   pattern and follows the recorded timing. Power-cycle and press Off again to
+   confirm it was persisted in flash.
 7. **Robustness.** Hold a button down (NEC repeats) — you should get exactly
    one action, not a stream of repeats.
 
@@ -429,14 +726,54 @@ Hardware bring-up, in order:
 | Symptom | Likely cause / fix |
 |---------|--------------------|
 | Strip shows nothing / random flicker | Wrong `LED_DATA_PIN`, no common ground, or a 5 V data level needed. Check `LED_DATA_PORT`/`LED_DATA_PIN_NUM`. |
+| LEDs go brighter/dimmer **periodically** (slow, ~1 Hz or slower) | Not a firmware PWM or brightness-limit problem — see [Why the strip cannot "pulse" from this firmware](#why-the-strip-cannot-pulse-from-this-firmware). The severity order (cyan/magenta worst, then R/G/B) follows *current draw*. **Confirmed on hardware:** a 470–1000 µF bulk capacitor across the strip's 5 V/GND fixed it outright — it is 5 V supply sag. Use a supply with headroom, inject at both ends, and confirm with `-D K8_BRIGHTNESS_DEFAULT=32`. |
+| Occasional wrong colours / glitches that persist | The strip latched corrupted data (noise, supply dip, marginal data level). `K8_LED_REFRESH_MS` (default 100 ms) re-sends the frame so it self-corrects; set `0` to disable. |
 | Colours wrong (R/G swapped) | Strip is RGB instead of GRB. Change the byte order in `k8ShowColour()` (`src/K8Colours.c`). |
-| Strip dim or jittery | Power supply sag — lower `LED_BRIGHTNESS`, add a bulk capacitor, inject 5 V near the strip. |
+| Strip dim or jittery | Power supply sag — lower the brightness level, add a bulk capacitor, inject 5 V near the strip. |
 | No `[IR]` prints | Wrong IR pin/EXTI line, missing pull-up on a bare photodiode, or the demodulator is not 38 kHz. Verify `IR_RECEIVE_PIN` is `Px0…Px7` and matches `IR_EXTI_LINE`. |
+| IR frames decode but the strip never changes | The command byte is being read from the wrong bit position — read `k8IrLastCmd`: `0xFF` means you are extracting `~address` instead of `command` (`>> 16`, not `>> 8`). |
 | IR works but buttons map wrong | The K8 remote's NEC command byte differs from the table — check the `[IR] cmd=0x..` print and adjust `K8Remote.h` / the table in `K8Colours.c`. |
 | Every button fires twice | Repeat frames are being accepted — the 10.0–12.5 ms reject window in `EXTI7_0_IRQHandler()` needs widening/narrowing. |
-| Serial is garbage | `monitor_speed` must be 115200 and the ch32fun UART printf pin is `PD5`. |
+| Serial is garbage or empty | `monitor_speed` must be 115200; empty means the build is using SDI printf (see [Getting serial output](#getting-serial-output)) or `PD5`/`PD6` are not wired. |
+| `sdi_printf_monitor` stalls after `Interface Setup` | minichlink's target-reboot handshake is finicky on some WCH-Link/SWIO setups — Ctrl-C and retry, power-cycle the probe, or just use the UART route (Option A). |
 | Flash error `error writing to flash` | WCH-Link(E) firmware too old — update it (WCH-LinkUtility / MounRiver). |
 | Link error about `0x08003EC0` / flash overflow | Code has grown past the recording region — see [Recording](#recording-and-playback-flash). |
+
+---
+
+## Hardware field notes
+
+Observations confirmed on real hardware, so they don't have to be re-derived.
+
+### LED strip slowly pulses / dims and brightens (single solid colours)
+
+**Symptom.** With a *single, solid* colour the whole strip slowly brightened and
+dimmed — roughly once a second or slower. Worst on 2-channel colours
+(cyan/magenta), still visible on red/green/blue.
+
+**Diagnosis.** Not the firmware. [There is no PWM or brightness ramp in this
+port](#why-the-strip-cannot-pulse-from-this-firmware): `flashy` and
+`flashThreeWay` both read `0`, the `frame[]` buffer stayed constant, and
+`k8FramesSent` only rose at the refresh rate. The severity order follows
+**current draw**, which is the signature of a sagging 5 V rail.
+
+**Fix — confirmed.** A **bulk capacitor across the strip's 5 V/GND** cured it
+completely. It should disappear for good once the strip is fed from a proper 5 V
+supply with current headroom (and 5 V injected at both ends for longer strips)
+rather than from the board / USB port.
+
+**Take-away.** Runtime brightness (level 4 = 121, ~50 % by default) sets the *current*, so the
+supply headroom needed scales with it — and with how many LEDs are lit per
+colour. If you raise the brightness, re-check for sag.
+
+### IR input picks up crosstalk (harmless)
+
+The IR input logged ~63 000 spurious edges against 61 real frames on the
+breadboarded build — almost certainly coupling from the neighbouring WS2812 data
+wire (on the SOP-8, `PC1` and `PC2` are adjacent pads). It is harmless: the
+receiver ignores any period < 0.6 ms, so no false frames were produced
+(`k8IrBadCompl` stayed at 1). Route the LED data wire away from the IR wire, and
+keep the IR module's decoupling capacitor close to it, if you want it quieter.
 
 ---
 
@@ -448,7 +785,8 @@ Hardware bring-up, in order:
   (`src/K8Colours.c`) for RGB / RGBW strips.
 * **IR timing windows** — the period thresholds in `EXTI7_0_IRQHandler()`
   (`src/K8Remote.c`) if a different remote/demodulator is used.
-* **Brightness / LED count** — `LED_BRIGHTNESS`, `NUM_LEDS`.
+* **Brightness / LED count** — runtime brightness levels in
+  `src/K8Colours.c`, initial value `K8_BRIGHTNESS_DEFAULT`, and `NUM_LEDS`.
 * **Recording size** — `MAX_REC_EVENTS` (and the matching reserved flash
   region).
 
@@ -458,7 +796,10 @@ Hardware bring-up, in order:
 
 * `ch32v003fun` instead of the Arduino core; no IRremote, no FastLED.
 * Recording is stored in the top of the flash rather than EEPROM; still capped
-  at 50 events and written once when recording stops.
+  at 50 events and written once when recording stops. Recordings are seeded
+  with the current pattern at `t = 0` and playback starts without blanking.
+* Also supports the Chinese 24-key remote (address byte `0xEF`) alongside the
+  K8 remote (`0xFF`), with runtime 8-level brightness.
 * `Serial`/`F()` are replaced by `printf` over the hardware UART (PD5).
 * A 1 ms SysTick interrupt provides `millis()`.
 * Everything else — the signal map, patterns, strobe timings and start-up
