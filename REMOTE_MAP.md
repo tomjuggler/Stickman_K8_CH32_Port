@@ -147,6 +147,11 @@ so the existing 8-bit recording storage still works.
 
 ## Capture procedure
 
+The ready-made ESP8266 capture tool is at
+`/mnt/Storage/Documents/PROGRAMMING/PlatformIO/Projects/IR_Decoder` (same
+D1 mini, receiver on D5/GPIO14). It prints `raw`, `tx`, `addr`, `cmd`, `~cmd`
+and a worksheet row for every unknown Chinese code.
+
 1. Add a raw dump at the 32-bit completion in `src/K8Remote.c`:
    ```c
    volatile uint32_t k8IrLastData;
