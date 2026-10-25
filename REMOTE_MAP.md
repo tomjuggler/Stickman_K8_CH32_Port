@@ -68,7 +68,7 @@ All frames use address byte `0xEF`. Confirmed from `code_capture.txt`.
 | B | 0x06 | blue |
 | W | 0x07 | white |
 | FLASH | 0x0B | toggle flashing of current colour (K8 `extra1`) |
-| STROBE | 0x0F | not specified in the capture notes (K8 `rgbstrobe` for now) |
+| STROBE | 0x0F | three-way strobe (same as K8 Strobe+) |
 | FADE | 0x13 | hue fade |
 | SMOOTH | 0x17 | **LEDs off** (not demo) |
 
@@ -144,7 +144,7 @@ static const IrKeyMap cnKeyMap[] = {
     {0xEF,0x06,SIG_BLUE},
     {0xEF,0x07,SIG_WHITE},
     {0xEF,0x0B,SIG_EXTRA1},       // FLASH
-    {0xEF,0x0F,SIG_RGBSTROBE},    // STROBE (unspecified in notes)
+    {0xEF,0x0F,SIG_STROBEPLUS},   // STROBE = K8 Strobe+ parity
     {0xEF,0x13,SIG_FADE},
     {0xEF,0x17,SIG_EXTRA5},       // SMOOTH = LEDs off
 

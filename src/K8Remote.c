@@ -200,7 +200,7 @@ static const ChineseKey cnMap[] = {
     {0x06, SIG_BLUE},       // B
     {0x07, SIG_WHITE},      // W
     {0x0B, SIG_EXTRA1},     // FLASH (toggle flashing)
-    {0x0F, SIG_RGBSTROBE},  // STROBE (unspecified; RGB strobe)
+    {0x0F, SIG_STROBEPLUS},  // STROBE - parity with K8 Strobe+
     {0x13, SIG_FADE},       // FADE
     {0x17, SIG_EXTRA5},     // SMOOTH = LEDs off
 
