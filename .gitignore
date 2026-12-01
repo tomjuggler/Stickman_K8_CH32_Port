@@ -1,3 +1,10 @@
 .cecli*
 notes.txt
 .pio
+
+# Local credentials / scratch notes — never commit
+hardware/easyeda_notes.txt
+
+# Tool-generated artifacts and machine-local captures
+graphify-out/
+code_capture.txt
