@@ -1,0 +1,1918 @@
+{
+    "version": "2.0.0",
+    "projectId": "c943923d028ee0a274fb7c48219f7cfb07a99fe4aadd64d1afea3d4950cde881",
+    "components": {
+        "gge30": {
+            "props": {
+                "Unique ID": "gge30",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d3bd91330498869d",
+                "Footprint": "41b47bbb5438c09c",
+                "PCB Layer": "Default",
+                "Symbol": "7e460e6939ece822",
+                "Designator": "U1",
+                "LCSC Part Name": "QingKe V2微处理器",
+                "Supplier Part": "C5346354",
+                "Manufacturer": "WCH(南京沁恒)",
+                "Manufacturer Part": "CH32V003J4M6",
+                "Supplier Footprint": "SOP-8",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/CH32V003J4M6/6127776.html",
+                "Supplier": "LCSC",
+                "3D Model": "0b80c7b2222d4c27a59de7b60fa3a3b4|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "SOP-8_L4.9-W3.8-P1.27-LS6.0-BL",
+                "3D Model Transform": "192.913,236.22,0,0,0,0,0,0,0",
+                "CPU Core": "RISC-V2A",
+                "CPU Maximum Speed": "48MHz",
+                "Core Size": "32 Bit",
+                "Program Storage Size": "16KB",
+                "Program Memory Type": "FLASH",
+                "RAM Size": "2KB",
+                "EEPROM": "-",
+                "Number of I/O": "8",
+                "ADC (Bit)": "10bit",
+                "DAC (Bit)": "-",
+                "Oscillator Type": "内置+外置",
+                "Voltage - Supply": "3.3V；5V",
+                "Operating Temperature": "-40℃~+85℃",
+                "Features": "-",
+                "Name": "={Manufacturer Part}",
+                "Description": "CPU内核:RISC-V2A;CPU最大主频:48MHz;CPU位数:32 Bit;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I31",
+                "DeviceName": "CH32V003J4M6_C5346354",
+                "FootprintName": "SOP-8_L4.9-W3.8-P1.27-LS6.0-BL"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "PD6/A6/OSCI",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "VSS",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "PA2/OSCO/A0",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "VDD",
+                    "number": "4",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "PC1/SDA",
+                    "number": "5",
+                    "net": "BTN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "PC2/SCL",
+                    "number": "6",
+                    "net": "IR_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "PC4/A2",
+                    "number": "7",
+                    "net": "LED_DIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "PD4/A7",
+                    "number": "8",
+                    "net": "SWIO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                }
+            }
+        },
+        "gge59": {
+            "props": {
+                "Unique ID": "gge59",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "ee6ce0bcf79739e4",
+                "Footprint": "e6b5d94b0db5ebf4",
+                "PCB Layer": "Default",
+                "Symbol": "b370168e580a7ee3",
+                "Designator": "LED1",
+                "LCSC Part Name": "WS2812B-V5",
+                "Supplier Part": "C691873",
+                "Manufacturer": "",
+                "Manufacturer Part": "WS2812B-V5",
+                "Supplier Footprint": "SMD,5x5mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "2c6a1b3297474cdcb336803b50e4fa2e|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B",
+                "3D Model Transform": "212.598,196.85,0,0,0,0,0,0,0",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I60",
+                "DeviceName": "WS2812B-V5",
+                "FootprintName": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VDD",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "DOUT",
+                    "number": "2",
+                    "net": "LED_D2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VSS",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "DIN",
+                    "number": "4",
+                    "net": "LED_D1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge60": {
+            "props": {
+                "Unique ID": "gge60",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "ee6ce0bcf79739e4",
+                "Footprint": "e6b5d94b0db5ebf4",
+                "PCB Layer": "Default",
+                "Symbol": "b370168e580a7ee3",
+                "Designator": "LED2",
+                "LCSC Part Name": "WS2812B-V5",
+                "Supplier Part": "C691873",
+                "Manufacturer": "",
+                "Manufacturer Part": "WS2812B-V5",
+                "Supplier Footprint": "SMD,5x5mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "2c6a1b3297474cdcb336803b50e4fa2e|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B",
+                "3D Model Transform": "212.598,196.85,0,0,0,0,0,0,0",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I61",
+                "DeviceName": "WS2812B-V5",
+                "FootprintName": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VDD",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "DOUT",
+                    "number": "2",
+                    "net": "LED_D3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VSS",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "DIN",
+                    "number": "4",
+                    "net": "LED_D2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge61": {
+            "props": {
+                "Unique ID": "gge61",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "ee6ce0bcf79739e4",
+                "Footprint": "e6b5d94b0db5ebf4",
+                "PCB Layer": "Default",
+                "Symbol": "b370168e580a7ee3",
+                "Designator": "LED3",
+                "LCSC Part Name": "WS2812B-V5",
+                "Supplier Part": "C691873",
+                "Manufacturer": "",
+                "Manufacturer Part": "WS2812B-V5",
+                "Supplier Footprint": "SMD,5x5mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "2c6a1b3297474cdcb336803b50e4fa2e|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B",
+                "3D Model Transform": "212.598,196.85,0,0,0,0,0,0,0",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I62",
+                "DeviceName": "WS2812B-V5",
+                "FootprintName": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VDD",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "DOUT",
+                    "number": "2",
+                    "net": "DOUT_TP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VSS",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "DIN",
+                    "number": "4",
+                    "net": "LED_D3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge62": {
+            "props": {
+                "Unique ID": "gge62",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "ee6ce0bcf79739e4",
+                "Footprint": "e6b5d94b0db5ebf4",
+                "PCB Layer": "Default",
+                "Symbol": "b370168e580a7ee3",
+                "Designator": "LED4",
+                "LCSC Part Name": "WS2812B-V5",
+                "Supplier Part": "C691873",
+                "Manufacturer": "",
+                "Manufacturer Part": "WS2812B-V5",
+                "Supplier Footprint": "SMD,5x5mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "2c6a1b3297474cdcb336803b50e4fa2e|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B",
+                "3D Model Transform": "212.598,196.85,0,0,0,0,0,0,0",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I63",
+                "DeviceName": "WS2812B-V5",
+                "FootprintName": "LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VDD",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "DOUT",
+                    "number": "2",
+                    "net": "DOUT_TP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VSS",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "DIN",
+                    "number": "4",
+                    "net": "DOUT_TP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge63": {
+            "props": {
+                "Unique ID": "gge63",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "0e7f9ed6849fedc4",
+                "Footprint": "cd96575dfa49b187",
+                "PCB Layer": "Default",
+                "Symbol": "9ad721153062125a",
+                "Designator": "D1",
+                "LCSC Part Name": "接收距离45m ±45°",
+                "Supplier Part": "C141632",
+                "Manufacturer": "VISHAY(威世)",
+                "Manufacturer Part": "TSOP38238",
+                "Supplier Footprint": "SIP-3-2.54mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TSOP38238/152963.html",
+                "Supplier": "LCSC",
+                "3D Model": "f89c0a940fa34d059886ba160fa96742|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "SENSOR-TG_TSOP38236",
+                "3D Model Transform": "233.47879,189.25423,0,0,0,0,0,-35.433,-137.795",
+                "Voltage - Supply": "2.5V~5.5V",
+                "Current - Supply": "350uA",
+                "Transmission Distance": "45m",
+                "Frequency - Center": "38kHz",
+                "Viewing Angle": "±45°",
+                "Pd - Power Dissipation": "10mW",
+                "Operating Temperature": "-25℃~+85℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "工作电压:2.5V~5.5V;工作电流:350uA;接收距离:45m;中心频率:38kHz;接收角度:±45°;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I64",
+                "DeviceName": "TSOP38238",
+                "FootprintName": "SENSOR-TG_TSOP38236"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "OUT",
+                    "number": "1",
+                    "net": "IR_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VS",
+                    "number": "3",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "gge65": {
+            "props": {
+                "Unique ID": "gge65",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "001bd0bb35d25d0e",
+                "Footprint": "8b9e903060417db8",
+                "PCB Layer": "Default",
+                "Symbol": "cdfa61e67e47d32b",
+                "Designator": "BTN1",
+                "LCSC Part Name": "轻触开关/软触开关(无声)/贴片6*6*5",
+                "Supplier Part": "C9900014294",
+                "Manufacturer": "",
+                "Manufacturer Part": "轻触开关/软触开关(无声)/贴片6*6*5",
+                "Supplier Footprint": "轻触开关/软触开关(无声)/贴片6*6*5",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "32c202309ab949db9989306602160a76|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "SW-SMD_L6.0-W5.9-LS6.6",
+                "3D Model Transform": "259.842,236.22,0,0,0,0,0,0,0",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I66",
+                "DeviceName": "轻触开关/软触开关(无声)/贴片6*6*5_C9900014294",
+                "FootprintName": "SW-SMD_L6.0-W5.9-LS6.6"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "BTN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge66": {
+            "props": {
+                "Unique ID": "gge66",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "4b1162a1322fd24c",
+                "Footprint": "bd907bcf68ee7166",
+                "PCB Layer": "Default",
+                "Symbol": "fed238eece006a73",
+                "Designator": "J1",
+                "LCSC Part Name": "A2547WV-4P",
+                "Supplier Part": "C9900216472",
+                "Manufacturer": "",
+                "Manufacturer Part": "A2547WV-4P",
+                "Supplier Footprint": "插件,P=2.54mm 1*4P",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "67719618bed340a3b6659463fe3b52a3|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "CONN-TH_A2547WV-4P",
+                "3D Model Transform": "499.999,259.842,0,0,0,0,0,-30.118,-129.921",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I67",
+                "DeviceName": "A2547WV-4P_1",
+                "FootprintName": "CONN-TH_A2547WV-4P"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "SWIO",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge67": {
+            "props": {
+                "Unique ID": "gge67",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "4b1162a1322fd24c",
+                "Footprint": "bd907bcf68ee7166",
+                "PCB Layer": "Default",
+                "Symbol": "fed238eece006a73",
+                "Designator": "J2",
+                "LCSC Part Name": "A2547WV-4P",
+                "Supplier Part": "C9900216472",
+                "Manufacturer": "",
+                "Manufacturer Part": "A2547WV-4P",
+                "Supplier Footprint": "插件,P=2.54mm 1*4P",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "67719618bed340a3b6659463fe3b52a3|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "CONN-TH_A2547WV-4P",
+                "3D Model Transform": "499.999,259.842,0,0,0,0,0,-30.118,-129.921",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I68",
+                "DeviceName": "A2547WV-4P_1",
+                "FootprintName": "CONN-TH_A2547WV-4P"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge68": {
+            "props": {
+                "Unique ID": "gge68",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "4b1162a1322fd24c",
+                "Footprint": "bd907bcf68ee7166",
+                "PCB Layer": "Default",
+                "Symbol": "fed238eece006a73",
+                "Designator": "J3",
+                "LCSC Part Name": "A2547WV-4P",
+                "Supplier Part": "C9900216472",
+                "Manufacturer": "",
+                "Manufacturer Part": "A2547WV-4P",
+                "Supplier Footprint": "插件,P=2.54mm 1*4P",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "",
+                "Supplier": "LCSC",
+                "3D Model": "67719618bed340a3b6659463fe3b52a3|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "CONN-TH_A2547WV-4P",
+                "3D Model Transform": "499.999,259.842,0,0,0,0,0,-30.118,-129.921",
+                "Name": "={Manufacturer Part}",
+                "Description": "",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I69",
+                "DeviceName": "A2547WV-4P_1",
+                "FootprintName": "CONN-TH_A2547WV-4P"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "BAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge69": {
+            "props": {
+                "Unique ID": "gge69",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "6de9ef270a66fd67",
+                "Footprint": "ae4f262905e742e6",
+                "PCB Layer": "Default",
+                "Symbol": "e1371b04a793c8bd",
+                "Designator": "R1",
+                "LCSC Part Name": "车规级 厚膜电阻 330Ω ±1% 100mW",
+                "Supplier Part": "C328355",
+                "Manufacturer": "RESI(开步睿思)",
+                "Manufacturer Part": "AECR0603F330RK9",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/AECR0603F330RK9/308257.html",
+                "Supplier": "LCSC",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "R0603",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "Type": "厚膜电阻",
+                "Value": "330Ω",
+                "Tolerance": "±1%",
+                "Power(Watts)": "100mW",
+                "Voltage-Supply(Max)": "50V",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:厚膜电阻;阻值:330Ω;精度:±1%;功率:100mW;工作电压:50V;温度系数:±100ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I70",
+                "DeviceName": "AECR0603F330RK9",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "LED_DIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED_D1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge70": {
+            "props": {
+                "Unique ID": "gge70",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "900bf2f10565dfc8",
+                "Footprint": "ae4f262905e742e6",
+                "PCB Layer": "Default",
+                "Symbol": "1e0910364166e273",
+                "Designator": "R2",
+                "LCSC Part Name": "100Ω ±0.5% 100mW 停产",
+                "Supplier Part": "C369946",
+                "Manufacturer": "RESI(开步睿思)",
+                "Manufacturer Part": "PTFR0603D100RP9",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200421/C328426_1F8A6F869BB4A34F9E140D3E05CCCC70.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "R0603",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "Value": "100Ω",
+                "Tolerance": "±0.5%",
+                "Power(Watts)": "100mW",
+                "Temperature Coefficient": "±25ppm/℃",
+                "Name": "={Value}",
+                "Description": "阻值:100Ω;精度:±0.5%;功率:100mW;温度系数:±25ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I71",
+                "DeviceName": "PTFR0603D100RP9",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "IR_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "IR_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge71": {
+            "props": {
+                "Unique ID": "gge71",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "302545b579ebe6cf",
+                "Footprint": "ae4f262905e742e6",
+                "PCB Layer": "Default",
+                "Symbol": "a4a90838d108cb31",
+                "Designator": "R3",
+                "LCSC Part Name": "薄膜电阻 10kΩ ±0.05% 100mW",
+                "Supplier Part": "C5879572",
+                "Manufacturer": "YAGEO(国巨)",
+                "Manufacturer Part": "RT0603WRA0710KL",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/RT0603WRA0710KL/6813662.html",
+                "Supplier": "LCSC",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "R0603",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "Type": "薄膜电阻",
+                "Value": "10kΩ",
+                "Tolerance": "±0.05%",
+                "Power(Watts)": "100mW",
+                "Temperature Coefficient": "±5ppm/℃",
+                "Operating Temperature": "-55℃~+155℃",
+                "Name": "={Value}",
+                "Description": "电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I72",
+                "DeviceName": "RT0603WRA0710KL",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "BTN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge72": {
+            "props": {
+                "Unique ID": "gge72",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "22507ed8cc19ac8c",
+                "Footprint": "4a2c14f0312aaa71",
+                "PCB Layer": "Default",
+                "Symbol": "93ef7a6884a8c252",
+                "Designator": "C1",
+                "LCSC Part Name": "100nF ±5% 10V",
+                "Supplier Part": "C3888823",
+                "Manufacturer": "Walsin(华新科)",
+                "Manufacturer Part": "0603B104J100CT",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/DEE0A578A34E20D6ED19FE7D788E0474.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Value": "100nF",
+                "Tolerance": "±5%",
+                "Voltage Rated": "10V",
+                "Temperature Coefficient": "X7R",
+                "Name": "={Value}",
+                "Description": "容值:100nF;精度:±5%;额定电压:10V;材质(温度系数):X7R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I73",
+                "DeviceName": "0603B104J100CT",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge73": {
+            "props": {
+                "Unique ID": "gge73",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d3bbdbb77406a1e2",
+                "Footprint": "98a2cee1b99c4635",
+                "PCB Layer": "Default",
+                "Symbol": "63848e9ac603b11b",
+                "Designator": "C2",
+                "LCSC Part Name": "10uF ±10% 25V",
+                "Supplier Part": "C1952586",
+                "Manufacturer": "YAGEO(国巨)",
+                "Manufacturer Part": "CC0805KRX5R8BB106",
+                "Supplier Footprint": "0805",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/CC0805KRX5R8BB106/2044120.html",
+                "Supplier": "LCSC",
+                "3D Model": "1ba041120af144c991958decab20d241|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0805_L2.0-W1.3-H1.3",
+                "3D Model Transform": "78.74,51.181,0,0,0,0,0,0.0005,0",
+                "Value": "10uF",
+                "Tolerance": "±10%",
+                "Voltage Rating": "25V",
+                "Temperature Coefficient": "X5R",
+                "Name": "={Value}",
+                "Description": "容值:10uF;精度:±10%;额定电压:25V;温度系数:X5R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I74",
+                "DeviceName": "CC0805KRX5R8BB106",
+                "FootprintName": "C0805"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge74": {
+            "props": {
+                "Unique ID": "gge74",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "22507ed8cc19ac8c",
+                "Footprint": "4a2c14f0312aaa71",
+                "PCB Layer": "Default",
+                "Symbol": "93ef7a6884a8c252",
+                "Designator": "C3",
+                "LCSC Part Name": "100nF ±5% 10V",
+                "Supplier Part": "C3888823",
+                "Manufacturer": "Walsin(华新科)",
+                "Manufacturer Part": "0603B104J100CT",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/DEE0A578A34E20D6ED19FE7D788E0474.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Value": "100nF",
+                "Tolerance": "±5%",
+                "Voltage Rated": "10V",
+                "Temperature Coefficient": "X7R",
+                "Name": "={Value}",
+                "Description": "容值:100nF;精度:±5%;额定电压:10V;材质(温度系数):X7R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I75",
+                "DeviceName": "0603B104J100CT",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge75": {
+            "props": {
+                "Unique ID": "gge75",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "22507ed8cc19ac8c",
+                "Footprint": "4a2c14f0312aaa71",
+                "PCB Layer": "Default",
+                "Symbol": "93ef7a6884a8c252",
+                "Designator": "C4",
+                "LCSC Part Name": "100nF ±5% 10V",
+                "Supplier Part": "C3888823",
+                "Manufacturer": "Walsin(华新科)",
+                "Manufacturer Part": "0603B104J100CT",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/DEE0A578A34E20D6ED19FE7D788E0474.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Value": "100nF",
+                "Tolerance": "±5%",
+                "Voltage Rated": "10V",
+                "Temperature Coefficient": "X7R",
+                "Name": "={Value}",
+                "Description": "容值:100nF;精度:±5%;额定电压:10V;材质(温度系数):X7R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I76",
+                "DeviceName": "0603B104J100CT",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge76": {
+            "props": {
+                "Unique ID": "gge76",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "22507ed8cc19ac8c",
+                "Footprint": "4a2c14f0312aaa71",
+                "PCB Layer": "Default",
+                "Symbol": "93ef7a6884a8c252",
+                "Designator": "C5",
+                "LCSC Part Name": "100nF ±5% 10V",
+                "Supplier Part": "C3888823",
+                "Manufacturer": "Walsin(华新科)",
+                "Manufacturer Part": "0603B104J100CT",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/DEE0A578A34E20D6ED19FE7D788E0474.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Value": "100nF",
+                "Tolerance": "±5%",
+                "Voltage Rated": "10V",
+                "Temperature Coefficient": "X7R",
+                "Name": "={Value}",
+                "Description": "容值:100nF;精度:±5%;额定电压:10V;材质(温度系数):X7R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I77",
+                "DeviceName": "0603B104J100CT",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge77": {
+            "props": {
+                "Unique ID": "gge77",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "22507ed8cc19ac8c",
+                "Footprint": "4a2c14f0312aaa71",
+                "PCB Layer": "Default",
+                "Symbol": "93ef7a6884a8c252",
+                "Designator": "C6",
+                "LCSC Part Name": "100nF ±5% 10V",
+                "Supplier Part": "C3888823",
+                "Manufacturer": "Walsin(华新科)",
+                "Manufacturer Part": "0603B104J100CT",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/DEE0A578A34E20D6ED19FE7D788E0474.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Value": "100nF",
+                "Tolerance": "±5%",
+                "Voltage Rated": "10V",
+                "Temperature Coefficient": "X7R",
+                "Name": "={Value}",
+                "Description": "容值:100nF;精度:±5%;额定电压:10V;材质(温度系数):X7R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I78",
+                "DeviceName": "0603B104J100CT",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge78": {
+            "props": {
+                "Unique ID": "gge78",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "22507ed8cc19ac8c",
+                "Footprint": "4a2c14f0312aaa71",
+                "PCB Layer": "Default",
+                "Symbol": "93ef7a6884a8c252",
+                "Designator": "C7",
+                "LCSC Part Name": "100nF ±5% 10V",
+                "Supplier Part": "C3888823",
+                "Manufacturer": "Walsin(华新科)",
+                "Manufacturer Part": "0603B104J100CT",
+                "Supplier Footprint": "0603",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/DEE0A578A34E20D6ED19FE7D788E0474.pdf",
+                "Supplier": "LCSC",
+                "3D Model": "ac125912035d415993ca9572d50418b1|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "Value": "100nF",
+                "Tolerance": "±5%",
+                "Voltage Rated": "10V",
+                "Temperature Coefficient": "X7R",
+                "Name": "={Value}",
+                "Description": "容值:100nF;精度:±5%;额定电压:10V;材质(温度系数):X7R;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I79",
+                "DeviceName": "0603B104J100CT",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "IR_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge79": {
+            "props": {
+                "Unique ID": "gge79",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP1",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I80",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge80": {
+            "props": {
+                "Unique ID": "gge80",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP2",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I81",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge81": {
+            "props": {
+                "Unique ID": "gge81",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP3",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I82",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge82": {
+            "props": {
+                "Unique ID": "gge82",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP4",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I83",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge83": {
+            "props": {
+                "Unique ID": "gge83",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP5",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I84",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "BAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge84": {
+            "props": {
+                "Unique ID": "gge84",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP6",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I85",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge87": {
+            "props": {
+                "Unique ID": "gge87",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d42ad42c6c1ea59c",
+                "Footprint": "986408018486e77f",
+                "PCB Layer": "Default",
+                "Name": "={Manufacturer Part}",
+                "Designator": "TP7",
+                "Symbol": "a5405c7242e3d99b",
+                "LCSC Part Name": "PCB电路板测试点/测试针",
+                "Supplier Part": "C5199814",
+                "Manufacturer": "荣和",
+                "Manufacturer Part": "RH-5011",
+                "Supplier Footprint": "-",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20230920/CEB2A9A5FEB40BE2A15F40DF42F5B520.pdf",
+                "Supplier": "LCSC",
+                "Connector Type": "插针型(穿板)",
+                "Plastic Color": "黑色",
+                "Board Space (Diameter φ/ Length x Width)": "-",
+                "Description": "测试针  高温尼龙/磷青铜镀银 5011测试点100x80",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I88",
+                "DeviceName": "RH-5011",
+                "FootprintName": "TESTPOINT-TH_BD3.2-D1.6_BLACK"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "DOUT_TP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                }
+            }
+        },
+        "gge88": {
+            "props": {
+                "Unique ID": "gge88",
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "b0f934d0a71e1f74",
+                "Footprint": "67ae3c3299cda7c1",
+                "PCB Layer": "Default",
+                "Symbol": "9aab4c6df3f9ddcd",
+                "Designator": "SW1",
+                "LCSC Part Name": "MSK12C02 黑柄1.5编带",
+                "Supplier Part": "C431541",
+                "Manufacturer": "SHOU HAN(首韩)",
+                "Manufacturer Part": "MSK12C02-HB",
+                "Supplier Footprint": "SMD,8x2.8mm",
+                "JLCPCB Part Class": "Extended Part",
+                "Datasheet": "https://item.szlcsc.com/datasheet/MSK12C02-HB/427898.html",
+                "Supplier": "LCSC",
+                "3D Model": "9147e68eec3a4a2d833b8419a41143d5|0819f05c4eef4c71ace90d822a990e87",
+                "3D Model Title": "SW-TH_MSK12C02-HB-1",
+                "3D Model Transform": "314.96,206.693,0,0,0,0,0,-30.391,-21.6535",
+                "Circuit": "单刀双掷",
+                "Actuator Style": "矩形柱状",
+                "Termination Style": "SMD接片",
+                "Length": "8mm",
+                "Width": "2.8mm",
+                "Switch Height": "1.4mm",
+                "Mounting Type": "卧贴",
+                "Actuator Color": "黑色",
+                "Current Rating": "50mA",
+                "Voltage Rating": "12V",
+                "Life": "1万次",
+                "Operating Temperature": "-25℃~+70℃",
+                "Name": "={Manufacturer Part}",
+                "Description": "电路结构:单刀双掷;安装方式:卧贴;开关颜色:黑色;额定电流:50mA;额定电压:12V;工作寿命:1万次;",
+                "Reuse Block": "",
+                "Group ID": "",
+                "Channel ID": "$1I199",
+                "DeviceName": "MSK12C02-HB",
+                "FootprintName": "SW-TH_MSK12C02-HB-1"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "BAT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "VCC": {
+                "net": "VCC",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VIN": {
+                "net": "VIN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BAT": {
+                "net": "BAT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SWIO": {
+                "net": "SWIO",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_DIN": {
+                "net": "LED_DIN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_D1": {
+                "net": "LED_D1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_D2": {
+                "net": "LED_D2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_D3": {
+                "net": "LED_D3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "DOUT_TP": {
+                "net": "DOUT_TP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BTN": {
+                "net": "BTN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "IR_OUT": {
+                "net": "IR_OUT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

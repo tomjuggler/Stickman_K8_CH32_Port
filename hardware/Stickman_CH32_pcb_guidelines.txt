@@ -1,0 +1,150 @@
+PCB Design Specification & Assembly Instructions – Revision v3
+
+Project Name: CH32V0 IR/LED Controller Hat (v3)
+Board Type: 2-Layer FR4, Double-Sided SMT Assembly
+Board Thickness: 1.6mm
+Copper Weight: 1oz (2oz recommended for LED and 5V power traces)
+Surface Finish: ENIG (Electroless Nickel Immersion Gold) – recommended for fine-pitch CH32 IC and reliable 5050 LED soldering.
+1. Mechanical Layout & Orientation
+
+Strict adherence to the requested directional layout is required:
+
+    West Edge (Left): Power Input Zone. Contains the 4-pin LiPo Charger/Regulator solder holes and the 2-pin Battery solder holes.
+
+    Center: Microcontroller Zone. Contains the CH32V0J4M6 (SMD footprint) and its supporting passive components.
+
+    South Edge (Bottom): Power Switch Zone. Contains the power slide switch.
+
+    East Edge (Right): LED Output Zone. Contains 4x 5050 WS2812B LEDs.
+
+    North Edge (Top): Sensor Zone. Contains the IR Receiver.
+
+    Button: Place the tactile push button in an accessible location (e.g., North-West corner between the MCU and Charger holes).
+
+2. West Edge – Power Input Solder Holes (No Headers)
+
+These are intended for direct wire soldering. Do not place pin headers.
+
+    LiPo Charger/Regulator Connector (4x PTH Holes):
+
+        Drill Size: 1.0mm drill, 2.0mm annular ring.
+
+        Pinout (labeled on silkscreen): GND, V-in, 5V Out, GND (Note: Ensure the silkscreen matches the exact module you are using, as the diagram shows two GND pins).
+
+        Routing:
+
+            V-in connects to the output of the Power Switch.
+
+            5V Out routes to the main 5V power plane (feeding MCU VCC, IR VCC, and LED VDD).
+
+            GND holes tie into the common ground plane.
+
+    Battery Connector (2x PTH Holes):
+
+        Drill Size: 1.2mm drill, 2.5mm annular ring (allows for thicker battery wires).
+
+        Pinout: BAT+ and BAT-.
+
+        Routing: BAT+ routes directly to the Power Switch. BAT- routes to the common ground plane.
+
+3. Center – CH32V0 Microcontroller
+
+    Component: CH32V0J4M6 (or equivalent CH32V003 series).
+
+    Footprint: Match the exact package of the CH32V0J4M6 (likely an SOP-8 or small SMD package).
+
+    Programming Header: CRITICAL: The CH32 series does not have built-in USB like the ESP32. You must place a 4-pin PTH header (or pogo pin pads) for programming (e.g., 3.3V, GND, SWDIO, SWCLK). Label this clearly on the silkscreen.
+
+    Decoupling: Place a 100nF 0603 capacitor as close as possible to the CH32 VCC and GND pins. Place a 10µF 0805 capacitor nearby for bulk power stability.
+
+4. South Edge – Power Slide Switch
+
+    Component: SMD Slide Switch (e.g., MSK-12C02 or equivalent SPDT).
+
+    Placement: On the South edge, with the actuator facing outward for easy thumb access.
+
+    Routing: Wire in series between the Battery BAT+ and the Charger V-in hole.
+
+5. East Edge – 5050 WS2812B LED Array (Series Connection)
+
+    Component Package: WS2812B-5050 (5.0mm x 5.0mm).
+
+    Quantity & Placement:
+
+        2x on Top layer – placed along the East edge, vertically aligned.
+
+        2x on Bottom layer – placed directly underneath the top LEDs.
+
+    Daisy-Chain Routing (Series Connection):
+
+        CH32 Data Pin → 330Ω Resistor → LED1 DIN (Top).
+
+        LED1 DOUT → LED2 DIN (Top).
+
+        LED2 DOUT → Via → LED3 DIN (Bottom).
+
+        LED3 DOUT → LED4 DIN (Bottom).
+
+        LED4 DOUT → Test point or left unconnected.
+
+    Decoupling: Place a 0805 100nF ceramic capacitor near the VDD/GND pins of each LED.
+
+6. North Edge – IR Receiver
+
+    Component: Standard 3-pin IR Receiver (e.g., TSOP38238).
+
+    Placement: North edge, facing outward.
+
+    Routing:
+
+        VCC to 5V plane.
+
+        GND to ground plane.
+
+        OUT to a digital input pin on the CH32. Add a 100Ω series resistor and a 100nF capacitor to GND on the data line to filter noise.
+
+7. Additional Populated Components
+
+    Push Button: 6x6mm SMD Tactile Switch. One side to a CH32 GPIO, the other to GND. Ensure a 10kΩ pull-up resistor is placed if the CH32 internal pull-up is not used.
+
+    WS2812 Data Resistor: Place a 330Ω to 470Ω 0603 resistor in series on the data line between the CH32 and the first WS2812B LED to prevent signal ringing.
+
+8. Electrical Routing & Power Distribution
+
+    5V Power Plane: The 5V Out from the charger must feed the MCU, IR Receiver, and all 4 LEDs. The 4 WS2812s can draw up to ~240mA. Route 5V and GND as wide copper pours (or 0.5mm+ traces) on both layers.
+
+    Data Line: Route the WS2812 data line with a minimum width of 0.2mm (8 mil). Keep it as short and direct as possible.
+
+    Grounding: Ensure a solid common ground plane (bottom layer pour) connects the Battery -, Charger GND, CH32 GND, IR GND, and LED GND with plenty of stitching vias.
+
+9. Silkscreen & Documentation
+
+    Label all PTH solder holes clearly: GND, V-in, 5V Out, GND (West), BAT+, BAT- (West).
+
+    Label the switch: PWR.
+
+    Label the button: BTN.
+
+    Label the IR Receiver: IR RX.
+
+    Label programming pads: 3V3, GND, SWDIO, SWCLK.
+
+    Label LED data direction with arrows: DIN → and → DOUT.
+
+    Add polarity markers (+ / -) on battery and charger holes.
+
+    Warning Note: Add a silkscreen note: "Note: Input voltage to V-in must be 3.7V - 4.2V LiPo ONLY. Do not connect USB directly without checking module specs."
+
+Summary of Design Constraints Met:
+
+    CH32V0J4M6: Centered, with necessary SWD programming pads added.
+
+    IR Receiver: Placed North.
+
+    4x 5050 WS2812B: Placed East (2 Top, 2 Bottom) in a series daisy-chain.
+
+    Switch: Placed South.
+
+    Charger/Battery: 4-hole and 2-hole PTH solder pads placed West (no headers).
+
+    Power Path: Battery -> Switch -> Charger V-in -> 5V Out -> Components.

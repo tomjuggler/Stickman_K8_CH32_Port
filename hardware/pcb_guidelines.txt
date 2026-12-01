@@ -1,0 +1,133 @@
+PCB Design Specification & Assembly Instructions – Revision v1
+
+Project Name: ESP32-C5 Linear LED Controller Board (v1)
+Board Type: 2-Layer FR4, Double-Sided SMT Assembly
+Board Thickness: 1.6mm (Standard) or 0.8mm (Flex option for the LED strip)
+Copper Weight: 1oz (2oz recommended for high-current LED power planes)
+Surface Finish: ENIG (Electroless Nickel Immersion Gold) – required for fine-pitch 2020 LED pads and reliable castellated header soldering.
+1. Microcontroller & Header Configuration (Updated: C5)
+
+    Target Board: Seeed Studio XIAO ESP32C5.
+
+    Form Factor: Standard XIAO 14-pin castellated footprint. Dimensions: 21 x 17.8 mm.
+
+    Headers: Place two 1x7 pin, 2.54mm pitch female headers (or SMD castellated pads) to accept the C5 board. The standard XIAO pinout includes 11 GPIOs (D0–D10).
+
+    Pin Mapping Reference for Routing (D0–D10):
+
+        D0: GPIO1 (Analog/ADC)
+
+        D1: GPIO0 (Digital, supports PWM)
+
+        D2: GPIO25 (Digital, supports PWM)
+
+        D3: GPIO7 (Digital, supports PWM)
+
+        D4: GPIO23 (Digital, I2C SDA)
+
+        D5: GPIO24 (Digital, I2C SCL)
+
+        D6: GPIO11 (Digital, UART TX)
+
+        D7: GPIO12 (Digital, UART RX)
+
+        D8: GPIO8 (Digital)
+
+        D9: GPIO9 (Digital)
+
+        D10: GPIO10 (Digital)
+        (Note: The C5 also has dedicated battery management with deep-sleep current as low as 15 µA, but the external charger header is still required per your v1 spec.)
+
+2. WS2812B LED Array (Unchanged)
+
+    Component Package: WS2812B-2020 (2.0mm x 2.0mm).
+
+    Density & Layout: 60 LEDs per side (Total 120 LEDs). Double-sided SMT assembly (components on both Top and Bottom layers).
+
+    Pitch: Spacing must be 4.16mm center-to-center (to match your 240 LEDs/meter requirement).
+
+    Orientation: Arrange the LEDs in a continuous, straight line. Ensure the Data-In (DIN) and Data-Out (DOUT) orientation is aligned for daisy-chaining. Mirror the bottom-side layout and route the data line via a through-hole/via to continue the chain.
+
+    Decoupling: Place a 0402 100nF ceramic capacitor as physically close as possible to the VDD and GND pins of each 2020 LED, on both top and bottom layers.
+
+3. Connectors & Peripheral Components (Updated)
+
+    Charger Board Header (4-Pin): Place a 1x4 pin, 2.54mm pitch male header (or 2.54mm PTH solder pads).
+
+        Pinout: IN+, IN-, OUT+, OUT-.
+
+        Routing: OUT+ and OUT- must route to the main power rail (and to the battery positive/negative respectively). IN+ and IN- route to the external USB power input.
+
+    Battery Header (2-Pin): Place a 1x2 pin, 2.54mm pitch male header (or large PTH pads with 1.5mm drill for wire strain relief).
+
+        Label: BAT+ and BAT-.
+
+        Routing: BAT+ connects to the charger's OUT+ and the C5's BAT+ pad (or power switch). BAT- connects to the common ground.
+
+    Power Switch: Place an SMD Slide Switch (e.g., MSK-12C02 or similar SPDT micro-switch) on the board.
+
+        Routing: Insert the switch in series between the battery positive (BAT+) and the main VCC rail feeding the LEDs and the C5's 5V/VBUS pin.
+
+    Push Button: Place a 6x6mm SMD Tactile Switch (or THT if preferred) on the board.
+
+        Routing: Connect one side to a GPIO pin (e.g., D1 / GPIO0) and the other side to GND. Include a 10kΩ pull-up resistor if the internal pull-up is not used, or configure the GPIO as INPUT_PULLUP in firmware.
+
+    IR LED:
+
+        Package: 0805 SMD or 3mm/5mm THT IR LED.
+
+        Driver: The ESP32-C5 GPIO can typically source/sink ~20mA–40mA. For a standard IR LED (which may require 50–100mA+ for sufficient range), do not drive it directly from the GPIO.
+
+        Circuit: Add an NPN transistor (e.g., 2N2222 in SOT-23) or a logic-level N-channel MOSFET (e.g., 2N7002).
+
+            Gate/Base: Connect to a GPIO pin (e.g., D2 / GPIO25) via a 1kΩ series resistor.
+
+            Collector/Drain: Connect to the IR LED cathode.
+
+            Emitter/Source: Connect to GND.
+
+            IR LED Anode: Connect to VCC via a current-limiting resistor (value calculated based on the LED's forward voltage and desired current, e.g., 33Ω–100Ω for 5V supply).
+
+        Alternative: If using a 5V supply, place the IR LED and resistor in series between VCC and the transistor's collector/drain.
+
+4. Voltage Divider for Battery Monitoring (Optional but Recommended)
+
+    Although the C5 has internal battery management, add a voltage divider for direct ADC monitoring.
+
+    Components: Two 0805 SMD resistors (e.g., 100kΩ and 100kΩ for a 1:2 divider).
+
+    Routing: Connect between BAT+ and GND. The midpoint trace routes to an ADC-capable pin on the C5 (e.g., D0 / GPIO1). Add a 0.1µF 0603 capacitor from the midpoint to GND for noise filtering.
+
+5. Electrical Routing & Power Distribution
+
+    Power Traces: The LED array draws significant current (up to ~3.6A if all 60 LEDs per side are at full white 60mA). Do not use standard thin traces. Route +5V and GND as wide copper pours/planes on both the top and bottom layers, stitching them together with multiple 0.3mm vias to reduce resistance and heat.
+
+    Data Line (DIN -> DOUT): Route the data line with a minimum width of 0.2mm (8 mil). Keep it separated from the power planes if possible.
+
+    Power Injection: Add a PTH power injection pad (VCC and GND) at the far end of the LED strip so the user can solder a secondary 5V wire if brightness drops at the end of the strip.
+
+    Grounding: Ensure all components (C5, Charger header, LEDs, Voltage Divider, Switch, Button, IR LED driver) share a solid common ground plane.
+
+6. Silkscreen & Documentation
+
+    Clearly label the C5 header pins (e.g., 5V, GND, D4, D5).
+
+    Label the LED data direction (e.g., an arrow pointing from DIN to DOUT).
+
+    Add polarity markers (+ and -) on the battery pads, charger header, and LED array.
+
+    Add a "Caution: High Current" note near the LED strip.
+
+    Label the IR LED, Button, and Switch functions (e.g., IR_TX, BTN, PWR).
+
+Summary of Changes for v1 (for the Designer):
+
+    Replaced C3 with C5: Header footprint is the standard 14-pin XIAO castellated layout (21 x 17.8 mm).
+
+    Added 4-Pin Charger Header: Instead of the 6-pin module in the original diagram, a dedicated 4-pin header (IN+, IN-, OUT+, OUT-) is placed for an external charger board.
+
+    Added 2-Pin Battery Header: For direct battery wire connection.
+
+    Added IR LED: Includes a transistor driver circuit to handle higher currents safely.
+
+    Added Switch and Button: Both are placed on-board with dedicated routing.
